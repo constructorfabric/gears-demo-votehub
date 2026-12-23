@@ -186,7 +186,7 @@ Gaps are in [`PLATFORM-GAPS.md`](PLATFORM-GAPS.md).
 | [ ] | AuthZ Resolver + RBAC, Resource Group | roles; user groups that elections are sent to; election collections | MVP (interim PDP until RBAC ships) — Resource Group in use; RBAC not available (PG-02), so the `vh-access` gear decides |
 | [x] | Event Broker | election and ballot events; live dashboard updates to browsers (SSE) | MVP — browser consumption gaps PG-07, PG-08 |
 | [x] | Keycloak (container / Helm) | sign-in, email confirmation, forgot password, GitHub/Google brokering | MVP — container in the launcher since phase 0; Helm in phase 8 |
-| [ ] | CredStore (OpenBao/Vault), OAGW | webhook credentials and outbound calls | MVP — CredStore linked with the static plugin (Vault plugin unpublished, PG-09); OAGW pinned, not linked (PG-01) |
+| [ ] | CredStore (OpenBao/Vault), OAGW | webhook credentials and outbound calls | MVP — CredStore linked with the static plugin (Vault plugin unpublished, PG-09); OAGW pinned, not linked (PG-01, [#25](https://github.com/constructorfabric/gears-demo-votehub/issues/25)) |
 | [x] | License Resolver / Enforcement, Quota Resolver / Enforcement | tiers | MVP — License Enforcement is the License Resolver backend (PG-19) |
 | [x] | Cluster (+ standalone plugin) | required by Event Broker and OAGW on a database; leader election, failover in Kubernetes | linked in phase 4 (standalone); failover in phase 8 (PG-21) |
 | [x] | ToolKit: `toolkit`, `toolkit_contract`, `toolkit_transport_grpc`, `toolkit_security`, `toolkit_db`, `toolkit_gts`, `toolkit_odata`, `toolkit_canonical_errors`, `toolkit_trace_context` | gear framework | MVP — pinned; used from phase 5 |
@@ -348,7 +348,7 @@ order above and their screens connected one by one.
       and the scenario e2e on it, on kind, every night (`make kind-up kind-scenario`).
 - [ ] Gears out of process, with one chart per VoteHub gear; the nightly run on that shape.
       Blocked by [PG-11](PLATFORM-GAPS.md#pg-11): the platform gears VoteHub calls have no
-      remote client.
+      remote client. Tracked in [#26](https://github.com/constructorfabric/gears-demo-votehub/issues/26).
 - [ ] Event Broker and Flight Control replica failover. Needs the item above: both run
       inside the server's process until then.
 - [x] 10,000-voter load test (`make load`, nightly); secret-ballot leak tests (API and
@@ -364,7 +364,7 @@ order above and their screens connected one by one.
       the mocks load only in mock mode, and the build fails when it contains demo data
 - [x] `apps/web-mock` renamed to `apps/web`, with the paths in Docker, Make, CI and the docs
 - [ ] The tenant's *Audit* page and *Recent activity* on real data; they wait for the
-      platform's audit gear
+      platform's audit gear. Tracked in [#27](https://github.com/constructorfabric/gears-demo-votehub/issues/27)
 
 ---
 
@@ -376,14 +376,14 @@ design questions, with owners, are tracked in
 
 | # | Question | Where | Status |
 |---|----------|-------|--------|
-| 1 | RBAC timing and the interim PDP (today's authz plugins have no role matrix) | DESIGN §17 (1), ADR-0004 | open |
-| 2 | License / Quota Enforcement fit, including cap reductions below usage | DESIGN §17 (2), (9), ADR-0007 | open |
+| 1 | RBAC timing and the interim PDP (today's authz plugins have no role matrix) | DESIGN §17 (1), ADR-0004 | open; tracked in [#18](https://github.com/constructorfabric/gears-demo-votehub/issues/18) |
+| 2 | License / Quota Enforcement fit, including cap reductions below usage | DESIGN §17 (2), (9), ADR-0007 | open; tracked in [#19](https://github.com/constructorfabric/gears-demo-votehub/issues/19) |
 | 3 | Keycloak layout | DESIGN §17 (3) | decided for the demo: one realm |
 | 4 | Vote changes before close | PRD D4 | decided: no |
 | 5 | Prices of Town Hall and Referendum | PRD D1 | decided: illustrative $49 / $299, no payment |
 | 6 | Voter limit fixed at scheduling, raised on upgrade | PRD D2 | decided: yes |
-| 7 | AM self-service onboarding and invitation emails | DESIGN §17 (5), ADR-0018 | open |
-| 8 | Event Broker consumers: JOIN filters, named groups, personal events in sub-tenants | DESIGN §17 (6), (12), ADR-0016 | open |
-| 9 | Context tenant wire format; barrier crossing for product roles | DESIGN §17 (10), (11) | open |
+| 7 | AM self-service onboarding and invitation emails | DESIGN §17 (5), ADR-0018 | open; tracked in [#20](https://github.com/constructorfabric/gears-demo-votehub/issues/20) |
+| 8 | Event Broker consumers: JOIN filters, named groups, personal events in sub-tenants | DESIGN §17 (6), (12), ADR-0016 | open; tracked in [#21](https://github.com/constructorfabric/gears-demo-votehub/issues/21) |
+| 9 | Context tenant wire format; barrier crossing for product roles | DESIGN §17 (10), (11) | open; tracked in [#18](https://github.com/constructorfabric/gears-demo-votehub/issues/18) |
 | 10 | One name on screen for elections, polls and surveys together | ADR-0019 | decided: *Voting* for the area, *activities* where they are counted together; code, API and GTS ids keep *election* |
-| 11 | A fourth kind for committee decisions (approve, reject or abstain on a proposal, with a pass threshold) | ADR-0019 | proposed; needs a new rule, the pass threshold |
+| 11 | A fourth kind for committee decisions (approve, reject or abstain on a proposal, with a pass threshold) | ADR-0019 | proposed; needs a new rule, the pass threshold; tracked in [#24](https://github.com/constructorfabric/gears-demo-votehub/issues/24) |
