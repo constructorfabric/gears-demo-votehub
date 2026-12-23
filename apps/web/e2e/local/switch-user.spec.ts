@@ -24,3 +24,18 @@ test("switching the user changes the identity, the panels and the data", async (
   await expect(page.getByRole("row").filter({ hasText: "tom.abbott@" })).toBeVisible()
   await expect(page.getByRole("row").filter({ hasText: "northbridge" })).toHaveCount(0)
 })
+
+test("My VoteHub offers a new activity to those who may create one", async ({ page }) => {
+  await page.goto("/me")
+  await page.getByRole("button", { name: /Marcus Okafor/ }).click()
+  await page.getByRole("main").getByRole("link", { name: "New", exact: true }).click()
+  await expect(page).toHaveURL(/\/admin\/elections\/new$/)
+  await expect(page.getByRole("heading", { name: "New election" })).toBeVisible()
+
+  await page.getByRole("button", { name: /Marcus Okafor/ }).click()
+  await page.getByRole("menuitem", { name: "Switch user" }).click()
+  await page.getByRole("menuitemradio", { name: /Vera Chen/ }).click()
+  await expect(page).toHaveURL(/\/me$/)
+  await expect(page.getByRole("heading", { name: /, Vera$/ })).toBeVisible()
+  await expect(page.getByRole("main").getByRole("link", { name: "New", exact: true })).toHaveCount(0)
+})

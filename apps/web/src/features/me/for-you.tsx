@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, CheckCheck, Inbox, Trophy, Vote } from "lucide-react"
+import { ArrowRight, CalendarClock, CheckCheck, Inbox, Plus, Trophy, Vote } from "lucide-react"
 import type { ReactNode } from "react"
 import { Link } from "react-router"
 
@@ -8,6 +8,7 @@ import { EmptyState, PageHeader, SectionTitle } from "@/components/common/page-h
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useAdminContext } from "@/features/admin/common"
 import { LiveIndicator, StatusBadge } from "@/features/elections/election-meta"
 import { OpenElection } from "@/features/elections/open-election"
 import { dateTime, percent, relativeTime } from "@/lib/format"
@@ -25,6 +26,7 @@ function greeting() {
 
 export function ForYouPage() {
   const { user } = useSession()
+  const { canManageElections } = useAdminContext()
   const elections = useMyElections()
   const participations = useMyParticipations()
   const results = useMyResults()
@@ -42,7 +44,21 @@ export function ForYouPage() {
         title={`${greeting()}, ${user.name.split(" ")[0]}`}
         description="Elections, polls and surveys sent to your groups, newest deadlines first."
         mock={isMock("elections")}
-        actions={isMock("elections") && <LiveIndicator />}
+        actions={
+          (isMock("elections") || canManageElections) && (
+            <>
+              {isMock("elections") && <LiveIndicator />}
+              {/* Managers land here too: the builder is in another panel. */}
+              {canManageElections && (
+                <Button asChild>
+                  <Link to="/admin/elections/new">
+                    <Plus /> New
+                  </Link>
+                </Button>
+              )}
+            </>
+          )
+        }
       />
 
       <div data-slot="stats" className={cn("grid gap-2 sm:gap-4", SHOWS_RESULTS ? "grid-cols-3" : "grid-cols-2")}>
